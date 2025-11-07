@@ -112,6 +112,65 @@ pdf/
 └── README.md          # 说明文档
 ```
 
+## 部署说明
+
+⚠️ **重要**: GitHub Pages 只能托管静态网站，**不支持Flask等后端应用**。如果您看到404错误，这是因为GitHub Pages无法运行Python后端。
+
+### 推荐的免费部署平台
+
+#### 方案1: Render.com (推荐)
+
+1. 访问 [Render.com](https://render.com) 并注册账号
+2. 点击 "New +" → "Web Service"
+3. 连接您的GitHub仓库
+4. 配置信息：
+   - **Name**: pdf2word
+   - **Environment**: Python 3
+   - **Build Command**: `pip install -r requirements.txt`
+   - **Start Command**: `python app.py`
+5. 点击 "Create Web Service"
+6. 等待部署完成（约5-10分钟）
+
+#### 方案2: Railway.app
+
+1. 访问 [Railway.app](https://railway.app) 并注册
+2. 点击 "New Project" → "Deploy from GitHub repo"
+3. 选择您的仓库
+4. Railway会自动检测Python项目并部署
+5. 可能需要添加环境变量 `PORT=5000`
+
+#### 方案3: PythonAnywhere
+
+1. 访问 [PythonAnywhere](https://www.pythonanywhere.com) 注册免费账号
+2. 上传项目文件
+3. 在Web标签页配置WSGI文件
+4. 设置静态文件路径
+
+#### 方案4: Vercel (需要修改)
+
+Vercel支持Python，但需要特殊配置。可以创建 `vercel.json` 配置文件。
+
+### 本地运行
+
+如果您只想在本地运行：
+
+```bash
+# 安装依赖
+pip install -r requirements.txt
+
+# 运行应用
+python app.py
+
+# 访问 http://localhost:5000
+```
+
+### 环境变量
+
+生产环境可以通过环境变量配置：
+
+- `PORT`: 服务器端口（默认: 5000）
+- `FLASK_DEBUG`: 调试模式（默认: True）
+
 ## 许可证
 
 MIT License

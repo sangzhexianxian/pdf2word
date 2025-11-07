@@ -181,10 +181,15 @@ if __name__ == '__main__':
         print("  pip install pdf2docx")
         print("="*50 + "\n")
     
+    # 从环境变量获取端口，生产环境使用
+    port = int(os.environ.get('PORT', 5000))
+    debug = os.environ.get('FLASK_DEBUG', 'True').lower() == 'true'
+    
     print("启动Flask服务器...")
     print(f"PDF转换库状态: {'可用' if PDF2DOCX_AVAILABLE else '不可用'}")
-    print("访问 http://localhost:5000 使用应用")
-    print("健康检查: http://localhost:5000/health")
+    print(f"端口: {port}")
+    print(f"调试模式: {debug}")
+    print("健康检查: http://localhost:{}/health".format(port))
     
-    app.run(debug=True, host='0.0.0.0', port=5000)
+    app.run(debug=debug, host='0.0.0.0', port=port)
 
